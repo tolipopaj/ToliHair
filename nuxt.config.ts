@@ -20,9 +20,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   ui: { fonts: false, colorMode: false },
   runtimeConfig: {
-    appOrigin: process.env.NUXT_APP_ORIGIN || process.env.APP_ORIGIN || '',
-    // Private: never move this into public runtime config.
-    supabaseSecretKey: process.env.NUXT_SUPABASE_SECRET_KEY || process.env.SUPABASE_SECRET_KEY || '',
+    appOrigin: '',
     public: {
       siteName: 'Toli Hair',
       supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || '',

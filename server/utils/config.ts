@@ -4,6 +4,15 @@ function environmentValue(...values: Array<string | undefined>) {
   return values.find(value => value?.trim())?.trim() || ''
 }
 
+function vercelOrigin() {
+  if (process.env.VERCEL !== '1') return ''
+
+  const domain = process.env.VERCEL_ENV === 'production'
+    ? environmentValue(process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL)
+    : environmentValue(process.env.VERCEL_BRANCH_URL, process.env.VERCEL_URL)
+  return domain ? `https://${domain}` : ''
+}
+
 export function serverEnvironment(event?: H3Event) {
   const config = useRuntimeConfig(event)
   return {
@@ -20,12 +29,12 @@ export function serverEnvironment(event?: H3Event) {
     supabaseSecretKey: environmentValue(
       process.env.NUXT_SUPABASE_SECRET_KEY,
       process.env.SUPABASE_SECRET_KEY,
-      config.supabaseSecretKey,
     ),
     appOrigin: environmentValue(
       process.env.NUXT_APP_ORIGIN,
       process.env.APP_ORIGIN,
       config.appOrigin,
-    ),
+      vercelOrigin(),
+    ).replace(/\/$/, ''),
   }
 }

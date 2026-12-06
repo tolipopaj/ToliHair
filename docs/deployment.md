@@ -4,7 +4,7 @@ Ky aplikacion duhet të publikohet si server Node/Nitro. Eksportimi statik nuk m
 
 ## Kërkesat
 
-- Node.js 22–24 ose Docker.
+- Node.js 22.x ose Docker.
 - Një projekt Supabase me regjistrimin publik të përdoruesve të çaktivizuar.
 - Domain me HTTPS.
 - Të gjitha migrimet e aplikuara para nisjes së versionit të ri.
@@ -31,6 +31,16 @@ SUPABASE_DB_URL=postgresql://...
 `SUPABASE_DB_URL` nevojitet vetëm për migrim dhe verifikim, jo për procesin e aplikacionit. Në runtime mund ta hiqni pasi migrimi të ketë përfunduar. Fjalëkalimi brenda URL-së duhet të jetë URL-encoded.
 
 Ekzekutoni lokalisht `npm run check:release-env` para publikimit. Komanda kontrollon vetëm strukturën dhe përputhjen e konfigurimit; nuk i afishon vlerat sekrete.
+
+## Vercel
+
+Importoni repozitorin me rrënjën te dosja që përmban `package.json`. Skedari `vercel.json` zgjedh Nuxt dhe build-in serveror të Nitro për Vercel. Mbajeni versionin Node.js 22.x dhe fushën Output Directory në vlerën standarde të Nuxt.
+
+Në **Settings → Environment Variables**, shtoni `NUXT_PUBLIC_SUPABASE_URL`, `NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dhe `NUXT_SUPABASE_SECRET_KEY` për Production. Për Preview vendosini për ambientin Preview me projektin përkatës të Supabase. Ruajeni çelësin privat si sekret.
+
+Me **System Environment Variables** aktive, serveri përdor domenin e prodhimit të Vercel për Production dhe domenin e degës për Preview. URL-ja e gjeneruar e deploy-it shërben si rezervë kur domeni përkatës mungon. Për një domen të caktuar, vendosni `NUXT_APP_ORIGIN` me origin-in HTTPS për ambientin përkatës, për shembull `https://domeni-juaj.com`. Ky është domeni ku duhet hapur faqja për hyrje dhe rezervime.
+
+Pas ndryshimit të variablave bëni Redeploy dhe kontrolloni `/api/health`, `/`, `/login` dhe `/api/booking/catalog` në domenin e atij ambienti.
 
 ## Rendi i publikimit
 

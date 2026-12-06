@@ -13,8 +13,9 @@ export default defineNitroPlugin(() => {
       throw new Error(`Production configuration is incomplete. Missing: ${missing.join(', ')}.`)
     }
     const origin = new URL(config.appOrigin)
-    if (origin.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(origin.hostname)) {
-      throw new Error('APP_ORIGIN must use HTTPS in production.')
+    const isLocalHttp = origin.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(origin.hostname)
+    if ((!isLocalHttp && origin.protocol !== 'https:') || origin.origin !== config.appOrigin) {
+      throw new Error('NUXT_APP_ORIGIN must contain only the HTTPS origin (HTTP is allowed for local testing).')
     }
   }
   if (!key) return
